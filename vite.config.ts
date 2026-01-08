@@ -13,9 +13,5 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'src'),
     },
   },
-  build: {
-    rollupOptions: {
-      input: path.resolve(__dirname, 'src/main.jsx'),
-    },
-  },
+  // Remove the build.rollupOptions entirely - not needed!
 });

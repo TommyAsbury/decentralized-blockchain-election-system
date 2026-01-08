@@ -1,5 +1,5 @@
 # Use an official Node.js runtime as a parent image
-FROM node:18-alpine
+FROM node:18-alpine as builder
 
 # Set the working directory
 WORKDIR /app
@@ -16,8 +16,15 @@ COPY . .
 # Build the app
 RUN npm run build
 
+# Verify the build
+RUN ls -la dist/ && test -f dist/index.html
+
 # Use a lightweight web server to serve the static files
 FROM nginx:stable-alpine
-COPY --from=0 /app/dist /usr/share/nginx/html
+COPY --from=builder /app/dist /usr/share/nginx/html
+
+# Verify files were copied
+RUN ls -la /usr/share/nginx/html
+
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]

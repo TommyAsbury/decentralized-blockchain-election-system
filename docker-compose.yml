@@ -8,7 +8,5 @@ services:
     build: .
     ports:
       - '8080:80'
-    volumes:
-      - .:/app
     depends_on:
       - ganache
