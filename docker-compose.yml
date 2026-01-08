@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  ganache:
+    image: 'trufflesuite/ganache-cli:latest'
+    ports:
+      - '8545:8545'
+  web:
+    build: .
+    ports:
+      - '8080:80'
+    volumes:
+      - .:/app
+    depends_on:
+      - ganache
